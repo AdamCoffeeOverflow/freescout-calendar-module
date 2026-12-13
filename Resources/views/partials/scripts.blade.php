@@ -158,6 +158,66 @@
 
         // Calendar
         const calendar = new tui.Calendar(dom.general.calendar, calendarOptions);
+        // FreeScout 1.8.255 owns the active light/dark mode and palette.
+        // Update the existing calendar instance, never recreate its events.
+        if (document.documentElement.hasAttribute('data-fs-mode')) {
+            function applyFreeScoutTheme() {
+                var style = window.getComputedStyle(document.documentElement);
+                function token(name) {
+                    return style.getPropertyValue(name).trim();
+                }
+                var surface = token('--fs-surface');
+                var border = '1px solid ' + token('--fs-border');
+                var text = token('--fs-text');
+                var muted = token('--fs-text-muted');
+                var accent = token('--fs-accent');
+                var soft = token('--fs-accent-soft');
+
+                calendar.setTheme({
+                    common: {
+                        border: border,
+                        backgroundColor: surface,
+                        saturday: { color: text },
+                        dayName: { color: text },
+                        gridSelection: { backgroundColor: soft, border: '1px solid ' + accent }
+                    },
+                    week: {
+                        dayName: { borderTop: border, borderBottom: border, backgroundColor: surface },
+                        today: { color: text, backgroundColor: soft },
+                        pastDay: { color: muted },
+                        panelResizer: { border: border },
+                        dayGrid: { borderRight: border, backgroundColor: surface },
+                        dayGridLeft: { borderRight: border, backgroundColor: surface },
+                        timeGrid: { borderRight: border },
+                        timeGridLeft: { borderRight: border, backgroundColor: surface },
+                        timeGridLeftAdditionalTimezone: { backgroundColor: surface },
+                        timeGridHourLine: { borderBottom: border },
+                        nowIndicatorLabel: { color: accent },
+                        nowIndicatorBullet: { backgroundColor: accent },
+                        nowIndicatorToday: { border: '1px solid ' + accent },
+                        nowIndicatorPast: { border: '1px dashed ' + accent },
+                        pastTime: { color: muted },
+                        futureTime: { color: text },
+                        gridSelection: { color: accent }
+                    },
+                    month: {
+                        dayName: { backgroundColor: surface },
+                        dayExceptThisMonth: { color: muted },
+                        moreView: { border: border, backgroundColor: surface, boxShadow: token('--fs-shadow-pop') }
+                    }
+                });
+            }
+            applyFreeScoutTheme();
+            var appearanceObserver = new MutationObserver(applyFreeScoutTheme);
+            appearanceObserver.observe(document.documentElement, {
+                attributes: true,
+                attributeFilter: ['class', 'data-fs-mode']
+            });
+            window.addEventListener('pagehide', function (event) {
+                if (!event.persisted) appearanceObserver.disconnect();
+            });
+        }
+
 
         // Calendar picker
         const calendarButtons = document.createElement('div');

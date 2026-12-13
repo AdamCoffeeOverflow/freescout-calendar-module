@@ -6,7 +6,7 @@
     margin-right: 0;
 }
 
-.col-md-10, .col-md-2 {
+.ljpc_calendar_module > .col-md-10, .ljpc_calendar_module > .col-md-2 {
     height: 100%;
 }
 
@@ -127,3 +127,20 @@
 #calendar .toastui-calendar-template-time {
     text-wrap: auto;
 }
+
+/* Follow FreeScout 1.8.255 native appearance without touching other pages. */
+html[data-fs-mode] .ljpc_calendar_module .calendar-wrapper,
+html[data-fs-mode] .ljpc_calendar_module #calendar { border-color: var(--fs-border); }
+html[data-fs-mode] .ljpc_calendar_module .calendar-wrapper .navbar { flex-wrap: wrap; }
+html[data-fs-mode] .ljpc_calendar_module .calendar-button:hover { background-color: var(--fs-hover); }
+html[data-fs-mode] .ljpc_calendar_module .event-modal { z-index: 1060; }
+html[data-fs-mode] .ljpc_calendar_module .event-modal-content {
+    background-color: var(--fs-surface);
+    color: var(--fs-text);
+    border-color: var(--fs-border);
+    border-radius: var(--fs-radius-lg);
+    box-shadow: var(--fs-shadow-pop);
+}
+html[data-fs-mode] .ljpc_calendar_module .event-modal-close { color: var(--fs-text-muted); }
+html[data-fs-mode] .ljpc_calendar_module .event-modal-close:hover,
+html[data-fs-mode] .ljpc_calendar_module .event-modal-close:focus { color: var(--fs-text); }
